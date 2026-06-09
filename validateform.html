@@ -1,0 +1,64 @@
+<DOCTYPE html>
+  <html>
+    <head>
+      <title>
+        Validate Form
+      </title>
+      <script>
+        function validateform(){
+          var username = document.getElementById("username").value;
+          var password = document.getElementById("password").value;
+          var country = document.getElementById("country").value;
+          var gender = document.getElementByName("gender");
+
+          //username validation
+          if(username="" || username.length<4){
+            alert("Username must be longer than 4 characters");
+            return false;
+          }
+
+          //password validation
+          if(password="" password.length<5){
+            alert("Password must be longer than 5 characters");
+            return false;
+          }
+
+          //country validation
+          if(country=""){
+            alert("Select a country");
+            return false;
+          }
+
+          //gender validation
+          var checked = false;
+          for (var i=0; i<gender.length; i++){
+            if(gender[i].checked){
+              checked = true;
+            }}
+          if(!checked){
+            alert.("select gender")
+            return false;
+          }
+          alert ("Form submitted");
+          return true;
+        }
+      </script>
+    </head>
+    <body>
+      <form onsubmit="validateform">
+        Username:
+        <input type="text" id="username"><br>
+        Password:
+        <input type="password" id="password"><br>
+        Country:
+        <select id="country">
+          <option value="">Select</option>
+          <option value="Nepal">Nepal</option>
+          <option value="India">India</option>
+        </select>
+        Gender:
+        <input type="radio" name="gender">Male<br>
+        <input type="radio" name="gender">Female<br>
+      </form>
+    </body>
+  </html>
